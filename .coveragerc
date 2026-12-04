@@ -1,6 +1,5 @@
 [run]
 source = tests
-omit =
 
 [report]
 exclude_lines =

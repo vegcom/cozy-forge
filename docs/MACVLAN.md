@@ -4,7 +4,7 @@ Create a macvlan network and bridge
 
 > [!Note]
 > May require a shim
-> [vegcom/cozy-salt://srv/salt/_templates/macvlan-shim.jinja](https://raw.githubusercontent.com/vegcom/cozy-salt/develop/srv/salt/_templates/macvlan-shim.jinja)
+> [vegcom/cozy-salt://srv/salt/_templates/macvlan-shim.jinja](https://github.com/vegcom/cozy-salt/raw/develop/srv/salt/_templates/macvlan-shim.jinja)
 
 ```bash
 # 10.0.0.0/16 is a standin

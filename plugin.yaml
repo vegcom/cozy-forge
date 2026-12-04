@@ -1,0 +1,35 @@
+---
+# yaml-language-server: $schema=https://static.trunk.io/pub/trunk-yaml-schema.json
+version: 0.1
+lint:
+  exported_configs:
+    - configs:
+        - .eslintrc.yaml
+        - direnv.toml
+        - .yamllint.yaml
+        - .shellcheckrc
+        - .salt-lint
+        - .taplo.toml
+        - .ruff.toml
+        - .pytest.ini
+        - .pylintrc
+        - .prettierrc
+        - .prettierignore
+        - .pre-commit-config.yaml
+        - .pinact.yaml
+        - .markdownlint.json
+        - .jinja-ls.toml
+        - .markdownlintignore
+        - .isort.cfg
+        - .hadolint.yaml
+        - environment.yml
+        - .gitignore
+        - .gitattributes
+        - .flake8
+        - .eslintignore
+        - .editorconfig
+        - .dockerignore
+        - .djlint.toml
+        - .coveragerc
+        - .bandit
+        - .devcontainer/devcontainer.json

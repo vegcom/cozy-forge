@@ -1,6 +1,15 @@
+# docs: https://flake8.pycqa.org/en/latest/user/options.html
 [flake8]
-max-line-length = 88
+max-line-length = 125
 indent-size = 2
 exclude = setup.py
 per-file-ignores =
     tests/*:S101,D103,D100,ANN201,ANN001
+    # Ignore long lines and naming conventions strictly in git hook templates:
+    provisioning/common/dotfiles/.git_template/hooks/*:E501,N802,N806
+
+extend-exclude =
+    /opt/saltstack/salt/lib/python3.14/site-packages
+    /opt/saltstack/salt/lib/python3.10/site-packages
+    /opt/saltstack/salt/lib/python3.11/site-packages
+    /opt/miniforge3/lib/python3.14/site-packages/

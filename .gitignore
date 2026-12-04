@@ -8,3 +8,4 @@
 .trunk
 *.bak*
 node_modules
+!package.json
