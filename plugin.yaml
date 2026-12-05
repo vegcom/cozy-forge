@@ -4,32 +4,33 @@ version: 0.1
 lint:
   exported_configs:
     - configs:
-        - .eslintrc.yaml
-        - direnv.toml
-        - .yamllint.yaml
-        - .shellcheckrc
-        - .salt-lint
-        - .taplo.toml
-        - .ruff.toml
-        - .pytest.ini
-        - .pylintrc
-        - .prettierrc
-        - .prettierignore
-        - .pre-commit-config.yaml
-        - .pinact.yaml
-        - .markdownlint.json
-        - .jinja-ls.toml
-        - .markdownlintignore
-        - .isort.cfg
-        - .hadolint.yaml
-        - environment.yml
-        - .gitignore
-        - .gitattributes
-        - .flake8
-        - .eslintignore
-        - .editorconfig
-        - .dockerignore
-        - .djlint.toml
-        - .coveragerc
         - .bandit
+        - .coveragerc
         - .devcontainer/devcontainer.json
+        - .djlint.toml
+        - .dockerignore
+        - .editorconfig
+        - .eslintignore
+        - .eslintrc.yaml
+        - .flake8
+        - .gitattributes
+        - .gitignore
+        - .hadolint.yaml
+        - .isort.cfg
+        - .jinja-ls.toml
+        - .markdownlint.json
+        - .markdownlintignore
+        - .pinact.yaml
+        - .pre-commit-config.yaml
+        - .prettierignore
+        - .prettierrc
+        - .pylintrc
+        - .pytest.ini
+        - .ruff.toml
+        - .salt-lint
+        - .shellcheckrc
+        - .taplo.toml
+        - .yamllint.yaml
+        - direnv.toml
+        - environment.yml
+        - package.json

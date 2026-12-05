@@ -22,3 +22,16 @@ path = "https://www.schemastore.org/ruff.json"
 include = ["**/.ruff.toml"]
 [rule.schema]
 path = "https://www.schemastore.org/pyproject.json"
+
+[formatting]
+reorder_keys = true
+reorder_inline_tables = true
+reorder_arrays = true
+indent_tables = true
+indent_string = "  "
+indent_entries = true
+crlf = false
+compact_entries = true
+column_width = 100
+align_entries = false
+align_comments = 1
