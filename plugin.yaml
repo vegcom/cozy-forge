@@ -34,3 +34,4 @@ lint:
         - direnv.toml
         - environment.yml
         - package.json
+        - packages.json.lock

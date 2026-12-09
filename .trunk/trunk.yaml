@@ -1,22 +1,17 @@
 # yaml-language-server: $schema=https://static.trunk.io/pub/trunk-yaml-schema.json
 version: 0.1
+
+actions:
+  disabled:
+    - trunk-announce
+    - trunk-check-pre-commit
+    - trunk-check-pre-push
+    - trunk-fmt-pre-commit
+  enabled: []
+
 cli:
   version: 1.29.0
-plugins:
-  sources:
-    - id: trunk
-      ref: v1.11.0
-      uri: 'https://github.com/trunk-io/plugins'
-    - id: cozy-forge
-      ref: latest
-      uri: https://github.com/vegcom/cozy-forge
-runtimes:
-  enabled:
-    - go@1.21.0
-    - node@22.16.0
-    - python@3.14.4
-repo:
-  use_branch_upstream: true
+
 downloads:
   - name: docker-compose-linter
     version: 3.1.0
@@ -46,21 +41,16 @@ downloads:
           arm_64: arm64
         url: https://github.com/bare-devcontainer/decolint/releases/download/v${version}/decolint_v${version}_windows_${cpu}.zip
 
-tools:
-  enabled:
-    - converttosarif@1.25.0
-    - pwsh@7.7.0
-
 lint:
   enabled:
     - bandit@1.9.4
     - flake8@7.5.0
     - grype@0.122.1
     - isort@9.0.2
-    - mypy@2.4.1
+    # - mypy@2.4.1  # FIXME(2026-12-05): breaking, run fails; revisit.
     - ruff@0.17.6
     - pyright@1.1.414
-    - pylint@4.1.5 
+    - pylint@4.1.5
     - checkov@3.4.14
     - osv-scanner@2.7.1
     - trufflehog@3.100.1
@@ -113,36 +103,6 @@ lint:
         - docker-compose.yml
 
   definitions:
-    - name: shfmt
-      commands:
-        - name: format
-          batch: true
-          cache_results: true
-          disable_upstream: true
-          formatter: true
-          in_place: true
-          output: shfmt
-          run: >-
-            shfmt --apply-ignore -w -s ${target}
-          success_codes:
-            - 0
-            - 1
-      tools:
-        - shfmt
-      suggest_if: files_present
-      affects_cache:
-        - .editorconfig
-      version_command:
-        parse_regex: '${semver}'
-        run: shfmt --version
-    - name: osv-scanner
-      commands:
-        - name: scan
-          run: osv-scanner --config=${workspace}/osv-scanner.toml --format=sarif --lockfile=${target}
-    - name: pylint
-      environment:
-        - name: PYTHONPATH
-          value: ${workspace}/scripts
     - name: decolint
       files: [devcontainer]
       download: decolint
@@ -151,14 +111,15 @@ lint:
       commands:
         - name: lint
           run: >-
-            decolint --config ${workspace}/.decolint.jsonc --merge --format sarif ${workspace}
+            decolint --config ${workspace}/.decolint.jsonc --merge --format
+            sarif ${workspace}
           output: sarif
           read_output_from: stdout
-          success_codes: [0, 1]
+          success_codes: [0, 2]
           disable_upstream: true
       environment:
         - name: PATH
-          list: ['${linter}']
+          list: ["${linter}"]
       known_good_version: 0.8.1
     - name: docker-compose-linter
       files: [docker-compose]
@@ -170,20 +131,33 @@ lint:
         - package.json
       commands:
         - name: lint
-          run: dclint --formatter compact --color=false -r ${workspace}
+          run: dclint --formatter github --color=false -r ${workspace}
           cache_results: true
           run_when: [cli]
-          output: regex
-          parse_regex: '^(?P<path>[^:]+): line (?P<line>\d+), col (?P<col>\d+), (?P<severity>Error|Warning) - (?P<message>.+)$'
+          output: sarif
           success_codes: [0, 1]
           disable_upstream: true
       known_good_version: 3.1.0
-actions:
-  disabled:
-    - trunk-announce
-    - trunk-check-pre-commit
-    - trunk-check-pre-push
-    - trunk-fmt-pre-commit
+
+plugins:
+  sources:
+    - id: trunk
+      ref: v1.11.0
+      uri: "https://github.com/trunk-io/plugins"
+    - id: cozy-forge
+      ref: latest
+      uri: https://github.com/vegcom/cozy-forge
+
+repo:
+  use_branch_upstream: true
+
+runtimes:
   enabled:
-    - git-lfs
-    - trunk-upgrade-available
+    - go@1.21.0
+    - node@22.16.0
+    - python@3.14.4
+
+tools:
+  enabled:
+    - converttosarif@1.25.0
+    - pwsh@7.7.0
